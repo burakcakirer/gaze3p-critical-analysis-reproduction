@@ -117,7 +117,8 @@ def run_sensitivity():
         ax.set_ylabel('Mean absolute count error over 300 runs')
         ax.set_title(f'Synthetic sensitivity check; +/-1 rating perturbation probability = {per:.0%}')
         ax.grid(axis='y', alpha=0.2)
-        ax.legend(title='Epsilon mapping', ncol=3, fontsize=8)
+        ax.legend(title='Epsilon mapping', ncol=6, fontsize=8,
+                  loc='upper center', bbox_to_anchor=(0.5, -0.12))
         plt.tight_layout()
         plt.savefig(out_dir / f'extended_sensitivity_{int(per * 100)}pct.png', dpi=180)
         plt.close()

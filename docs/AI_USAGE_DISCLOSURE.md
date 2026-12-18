@@ -1,4 +1,14 @@
-# Generative AI use disclosure — report revision 14 October 2026
+# Generative AI use disclosure
+
+## Revision of 18 December 2026
+
+**Tool:** Claude (Anthropic).
+
+**Assistance:** pre-submission check against the assignment brief; check of reported values against arXiv:2507.00596v2; correction of table references; removal of duplicated sentences and table rows in Sections 2 and 4.1; figure legend and page-layout fixes; `src/error_contribution.py` and its test; repository documentation and clean-up.
+
+**Not done by the tool:** Section 5 was not changed. Section 7.2 (interpretation) was left for the student to write.
+
+## Revision of 14 October 2026
 
 **Tool:** ChatGPT (OpenAI).
 

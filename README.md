@@ -57,6 +57,7 @@ does *not* establish.
 | **Figure reproduction** | Plot of all four mappings across the 7 privacy levels (`src/reproduce_figure7.py`). |
 | **Synthetic LDP experiment** | Heterogeneous binary randomized response with a debiased count estimator (`src/synthetic_ldp_experiment.py`). |
 | **Sensitivity sweep** | Three rating distributions × two rating-perturbation levels × six ε-assignment methods (`src/extended_sensitivity_experiment.py`). |
+| **Error decomposition** | Analytic split of the count-estimator variance by privacy level / ε range (`src/error_contribution.py`). |
 | **Dataset summary helper** | Opt-in descriptive statistics for a CSV extract that *you* obtained legitimately (`src/dataset_ratings_summary.py`). |
 | **Tests** | Unit tests for the mapping equations, endpoint values, and input validation (`tests/`). |
 | **Documentation** | Experiment specification, AI-use disclosure, and a student-review checklist (`docs/`). |
@@ -148,6 +149,14 @@ Tables: [`extended_sensitivity_summary.csv`](outputs/extended_sensitivity_summar
 
 Full specification: [`docs/REPRODUCTION_NOTES.md`](docs/REPRODUCTION_NOTES.md).
 
+### 3 · Error decomposition
+
+An exact (non-sampled) split of the estimator variance by privacy level for each mapping, and by ε range for the
+random baseline, under the base experiment's private-skewed distribution. The tests check it against the simulated
+errors.
+
+Table: [`error_contribution_by_level.csv`](outputs/error_contribution_by_level.csv)
+
 ### What these experiments do **not** show
 
 - They do not measure gaze-based prediction quality; the paper's accuracies are **not** regenerated.
@@ -182,12 +191,13 @@ gaze3p-critical-analysis-reproduction/
 ├── README.md
 ├── CITATION.cff
 ├── requirements.txt
-├── run_all.py                  # runs all three experiment scripts
+├── run_all.py                  # runs all four experiment scripts
 ├── src/
 │   ├── mappings.py             # adv(ε), inverse, and the four ε mappings
 │   ├── reproduce_figure7.py    # mapping table + figure
 │   ├── synthetic_ldp_experiment.py
 │   ├── extended_sensitivity_experiment.py
+│   ├── error_contribution.py
 │   └── dataset_ratings_summary.py
 ├── tests/
 │   └── test_reproduction.py
@@ -234,7 +244,7 @@ The LaTeX source, DOCX, and PDF contain the same written material.
 
 The course prohibits generative AI from writing substantive critical interpretation. Accordingly:
 
-- The student's original Section 5 critical analysis is preserved as submitted.
+- The Section 5 critical analysis is unchanged from the first version of the report.
 - Added material is limited to source-attributed paper facts, documented procedures, code, and
   machine-computed results.
 - Student-written interpretation of the new results is still tracked in

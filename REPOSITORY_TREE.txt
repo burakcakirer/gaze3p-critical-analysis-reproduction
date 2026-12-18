@@ -1,4 +1,4 @@
-Repository file index — updated 14 October 2026
+Repository file index — updated 18 December 2026
 .gitattributes
 .gitignore
 CITATION.cff
@@ -8,6 +8,7 @@ docs/AI_USAGE_DISCLOSURE.md
 docs/REPRODUCTION_NOTES.md
 docs/STUDENT_REVIEW_REQUIRED.md
 outputs/epsilon_mappings.csv
+outputs/error_contribution_by_level.csv
 outputs/extended_sensitivity_0pct.png
 outputs/extended_sensitivity_20pct.png
 outputs/extended_sensitivity_raw.csv
@@ -28,6 +29,7 @@ report/main.tex
 requirements.txt
 run_all.py
 src/dataset_ratings_summary.py
+src/error_contribution.py
 src/extended_sensitivity_experiment.py
 src/mappings.py
 src/reproduce_figure7.py

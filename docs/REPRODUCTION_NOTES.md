@@ -29,6 +29,12 @@
 - Outputs: per-run absolute count error, mean/median assigned epsilon, a fraction where epsilon increased from its would-have-been value for an unperturbed assigned rating, and confidence-interval half-width computed as `1.96 * standard deviation / sqrt(300)`.
 - This is an **epsilon-assignment diagnostic** rather than a measured formal DP violation. No gaze classifier or original gaze feature file is used.
 
+## Error decomposition
+
+- `src/error_contribution.py` uses the per-user variance `p(1-p)/(2p-1)^2`, `p = e^eps/(1+e^eps)`, of the debiased randomized-response estimate.
+- Four mappings: split by privacy level, using the base experiment's distribution. Random baseline: split by epsilon range, numerically integrated over Uniform(0.1, 5).
+- Output: `outputs/error_contribution_by_level.csv`. Values only; no interpretation.
+
 ## Regeneration
 
 ```bash
