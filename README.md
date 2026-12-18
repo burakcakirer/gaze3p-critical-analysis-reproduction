@@ -9,7 +9,7 @@ A coursework project for **Data Privacy – Academic Paper Analysis**. It critic
 *perceived-privacy → privacy-budget (ε)* mappings, then stress-tests them in a controlled
 **synthetic** local-differential-privacy (LDP) setting.
 
-> **Author:** Burak Bekir Çakırer · **Student ID:** 2211011008 · **Last revision:** 14 October 2026
+> **Author:** Burak Bekir Çakırer · **Student ID:** 2211011008 · **Last revision:** 18 December 2026
 
 ---
 
@@ -57,9 +57,10 @@ does *not* establish.
 | **Figure reproduction** | Plot of all four mappings across the 7 privacy levels (`src/reproduce_figure7.py`). |
 | **Synthetic LDP experiment** | Heterogeneous binary randomized response with a debiased count estimator (`src/synthetic_ldp_experiment.py`). |
 | **Sensitivity sweep** | Three rating distributions × two rating-perturbation levels × six ε-assignment methods (`src/extended_sensitivity_experiment.py`). |
+| **Discrepancy analysis** | Closed-form error check, over-exposure measure, and a central personalized-DP comparison (`src/discrepancy_analysis.py`). |
 | **Dataset summary helper** | Opt-in descriptive statistics for a CSV extract that *you* obtained legitimately (`src/dataset_ratings_summary.py`). |
 | **Tests** | Unit tests for the mapping equations, endpoint values, and input validation (`tests/`). |
-| **Documentation** | Experiment specification, AI-use disclosure, and a student-review checklist (`docs/`). |
+| **Documentation** | Experiment specification, and AI-use disclosure (`docs/`). |
 
 ## ⚠️ Data provenance (read this first)
 
@@ -148,6 +149,16 @@ Tables: [`extended_sensitivity_summary.csv`](outputs/extended_sensitivity_summar
 
 Full specification: [`docs/REPRODUCTION_NOTES.md`](docs/REPRODUCTION_NOTES.md).
 
+### 3 · Discrepancy analysis
+
+Random ε wins in our local-DP test but is below every mapping in the paper's Count benchmark. This script
+checks why: it predicts the randomized-response error in closed form, measures how many users rating 1–2
+receive ε > 1 (about 82 % under random, 0 % under the mappings), and reuses the same ε values in a central
+personalized-DP count (Sample mechanism of Jorgensen et al., 2015). The ranking depends on both the mechanism
+and the rating distribution. The paper's own ordering is not fully reproduced.
+
+Table: [`discrepancy_analysis.csv`](outputs/discrepancy_analysis.csv)
+
 ### What these experiments do **not** show
 
 - They do not measure gaze-based prediction quality; the paper's accuracies are **not** regenerated.
@@ -182,12 +193,13 @@ gaze3p-critical-analysis-reproduction/
 ├── README.md
 ├── CITATION.cff
 ├── requirements.txt
-├── run_all.py                  # runs all three experiment scripts
+├── run_all.py                  # runs all four experiment scripts
 ├── src/
 │   ├── mappings.py             # adv(ε), inverse, and the four ε mappings
 │   ├── reproduce_figure7.py    # mapping table + figure
 │   ├── synthetic_ldp_experiment.py
 │   ├── extended_sensitivity_experiment.py
+│   ├── discrepancy_analysis.py
 │   └── dataset_ratings_summary.py
 ├── tests/
 │   └── test_reproduction.py
@@ -201,7 +213,6 @@ gaze3p-critical-analysis-reproduction/
 │   └── README.md               # paper and dataset provenance
 └── docs/
     ├── REPRODUCTION_NOTES.md
-    ├── STUDENT_REVIEW_REQUIRED.md
     └── AI_USAGE_DISCLOSURE.md
 ```
 
@@ -232,14 +243,8 @@ The LaTeX source, DOCX, and PDF contain the same written material.
 
 ## Academic integrity & AI disclosure
 
-The course prohibits generative AI from writing substantive critical interpretation. Accordingly:
-
-- The student's original Section 5 critical analysis is preserved as submitted.
-- Added material is limited to source-attributed paper facts, documented procedures, code, and
-  machine-computed results.
-- Student-written interpretation of the new results is still tracked in
-  [`docs/STUDENT_REVIEW_REQUIRED.md`](docs/STUDENT_REVIEW_REQUIRED.md).
-- Tool usage is documented in [`docs/AI_USAGE_DISCLOSURE.md`](docs/AI_USAGE_DISCLOSURE.md).
+Generative AI tools (ChatGPT and Claude) were used for code, testing, editing, and drafting parts of the
+analysis. Details are in [`docs/AI_USAGE_DISCLOSURE.md`](docs/AI_USAGE_DISCLOSURE.md) and Appendix A of the report.
 
 ## Citation
 

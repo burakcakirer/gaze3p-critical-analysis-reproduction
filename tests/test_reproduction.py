@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 from mappings import all_mappings, adv, inv_adv
 from extended_sensitivity_experiment import EPS_TABLE, debiased_count
+from discrepancy_analysis import keep_probability, rr_variance
 from dataset_ratings_summary import run as run_dataset
 
 class TestReproduction(unittest.TestCase):
@@ -32,6 +33,16 @@ class TestReproduction(unittest.TestCase):
         # Expected report: q + (p-q)*bit, fed into the debiasing formula.
         expected_reports=q+(p-q)*bits
         self.assertAlmostEqual(debiased_count(expected_reports, eps),bits.sum(),places=10)
+
+    def test_rr_variance_matches_bernoulli_formula(self):
+        eps = np.array([0.1, 1.0, 5.0])
+        p = 1 / (1 + np.exp(-eps))
+        np.testing.assert_allclose(rr_variance(eps), p * (1 - p) / (2 * p - 1) ** 2)
+
+    def test_sample_mechanism_keep_probability(self):
+        keep = keep_probability(np.array([0.1, 2.5, 5.0]))
+        self.assertTrue(np.all(np.diff(keep) > 0))
+        self.assertAlmostEqual(float(keep[-1]), 1.0)
 
     def test_optional_real_dataset_input_contract(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -29,6 +29,14 @@
 - Outputs: per-run absolute count error, mean/median assigned epsilon, a fraction where epsilon increased from its would-have-been value for an unperturbed assigned rating, and confidence-interval half-width computed as `1.96 * standard deviation / sqrt(300)`.
 - This is an **epsilon-assignment diagnostic** rather than a measured formal DP violation. No gaze classifier or original gaze feature file is used.
 
+## Discrepancy analysis
+
+- Script: `src/discrepancy_analysis.py`; output: `outputs/discrepancy_analysis.csv`; seed = 20261218; 300 runs, 1,200 users.
+- Closed form: expected absolute error = sqrt(2/pi * N * mean of e^eps/(e^eps-1)^2) (normal approximation).
+- Over-exposure: share of users rating 1-2 who receive epsilon above 1.
+- Central comparison: Sample mechanism of Jorgensen et al. (2015), threshold = 5, Laplace scale 1/5, no rescaling of the sampled count. The static baseline is a plain Laplace count at epsilon 0.1.
+- This is an independent implementation, not the paper's benchmark code.
+
 ## Regeneration
 
 ```bash
